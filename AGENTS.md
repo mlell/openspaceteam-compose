@@ -4,9 +4,11 @@ This is OpenSpaceTeam, a reimplementation of the SpaceTeam collaborative game
 # If you are the senior orchestrator
 
 * Do not write any code
-* Dispatch sub-agents with cheap models to do the work
+* Do not read any code
+* Dispatch sub-agents with cheaper models than yourself to do the work
 * If you use worktrees, do not make a big worktree in the main repo. Each of the two subrepos manages their own worktrees, they do not need to interact too much
 * Use tk to communicate with your sub-agents
+* Review the result critically, whether the sub-agents took a sensible approach
 
 # If you are a sub-agent
 
