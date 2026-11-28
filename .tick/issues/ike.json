@@ -1,0 +1,16 @@
+{
+  "id": "ike",
+  "title": "Fix reactive translations and resilient locale persistence",
+  "gloss": "repair frontend i18n review",
+  "description": "Independent Step 1 review found WelcomeText resolves translations only in mounted and localStorage access can throw during startup or selection. Add regression tests first, make WelcomeText reactive, catch storage getter/read/write failures without losing locale switching. Add real App/selector and representative scene rendering tests plus catalog placeholder parity. Restrict edits to App accessibility if needed, src/i18n.js, WelcomeText and new dedicated test files; backend worker owns scene socket integration. Do not change build tooling.",
+  "notes": "2026-11-28 23:51 - Added regression tests first in new test/specs/i18n-review.spec.js. Fixed i18n storage getter/read/write exceptions while preserving in-memory locale updates; made WelcomeText.welcomeText computed/reactive. Final npm test: 23 passing with existing GameField key warnings; npm run lint passes with legacy shelljs circular warnings. No build rerun per tick; known build hang unchanged.\n2026-11-28 23:53 - Review fixes included in commit d1ef839 (Add frontend Italian and English i18n): resilient storage and reactive WelcomeText plus dedicated regressions.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "npm test and npm run lint pass. Component tests exercise selector and WelcomeText locale switching; tests cover unavailable/throwing/quota-failing storage, invalid persisted locale and catalog placeholder parity.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T22:50:14.714464025Z",
+  "updated_at": "2026-11-28T22:53:10.265851016Z",
+  "closed_at": "2026-11-28T22:51:23.719149891Z"
+}

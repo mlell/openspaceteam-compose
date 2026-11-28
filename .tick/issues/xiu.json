@@ -1,0 +1,17 @@
+{
+  "id": "xiu",
+  "title": "Fix empty noun pool when starting a localized game",
+  "gloss": "fix localized game startup crash",
+  "description": "User reproduced Python3.6 Docker two-player game startup failure: Game.start -\u003e next_level -\u003e generate_grids -\u003e Grid -\u003e CommandNameGenerator.generate_command_name -\u003e generate_noun_adjective -\u003e random_noun -\u003e random.choice(nouns) raises IndexError Cannot choose from an empty sequence (command_name_generator.py line 25). Reproduce using real locale word data, write failing regression test first, fix root cause preserving Italian grammar and English generation. Validate full two-player game startup/grid generation for both locales, not just mocked names.",
+  "notes": "2026-11-29 00:03 - decision: Why did localized two-player startup choose an empty noun pool? → English WordsStorage initialized empty rare noun/adjective pools while CommandNameGenerator intentionally selects common or rare pools — Real seeded Game.start reproduction fails at random.choice in random_noun; filling real English rare datasets preserves selection behavior and avoids masking missing data [class:localization-data]\n2026-11-29 00:03 - Root cause reproduced before fix: with real backend files, random.seed(0), two-player Game.start locale=en raised IndexError in utils/command_name_generator.py random_noun because English rare_nouns were empty. Added real English common/rare noun and adjective pools for both gender branches. New tests first failed: test_real_word_data... AssertionError on empty rare pool and test_two_player_startup... IndexError. Fixed files: singletons/words_storage.py and tests/test_localization.py; README Italian-only claims updated in backend/README.md and frontend/README.md. Exact modern verification: PYTHONPATH=/tmp/kilo/openspaceteam-backend-modern:/home/moritz/Coding/OpenSpaceTeam/openspaceteam-compose/backend python -m unittest discover -s tests -p \"test_*.py\" (24 pass); same prefix python -m coverage run -m unittest discover -s tests -p \"test_*.py\" \u0026\u0026 same prefix python -m coverage report (66% total). Python3.6 Docker validation without restarting running services: docker run --rm --network none -v \"$PWD:/app\" -w /app openspaceteam-compose-backend python3 -m unittest discover -s tests -p \"test_*.py\" (24 pass). docker compose ps showed backend/frontend already Up; no restart/rebuild.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "Regression reproduces empty noun pool before fix. Actual word-data generation covers both gender/random paths and both locales; two-player start/grid initialization succeeds. Full backend unittest/coverage passes, with exact runtime commands and transport limitations reported.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T22:58:31.978923295Z",
+  "updated_at": "2026-11-28T23:03:37.289537407Z",
+  "closed_at": "2026-11-28T23:03:37.289537407Z",
+  "closed_reason": "Fixed empty English rare noun/adjective pools with real localized datasets. Added failing-first gender/common/rare/reinitialization and two-player startup regressions. Full 24-test suite passes in modern isolated runtime and Python 3.6 Docker container; coverage 66%."
+}

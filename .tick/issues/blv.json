@@ -1,0 +1,16 @@
+{
+  "id": "blv",
+  "title": "Localize frontend interface into Italian and English",
+  "gloss": "frontend Italian English i18n",
+  "description": "Step 1 of user-requested internationalization. Add Vue 2 compatible vue-i18n bootstrap and it/en locale catalogs; extract static UI copy from frontend/src/components/scenes and WelcomeText; preserve attribution and existing UI. Provide a discoverable locale selector, retaining Italian default. Write tests first for catalog parity, locale selection/fallback and representative rendered translations. Keep backend runtime text unchanged in this step. Preserve existing edits and use existing frontend tests.",
+  "notes": "2026-11-28 23:47 - Implemented Step 1 frontend i18n: vue-i18n 8.x, reusable src/i18n.js with safe Italian default/persistence/fallback, parity catalogs, root selector, static copy extraction across requested scenes/Game/WelcomeText, and tests. npm baseline passed 15; current test rerun in progress. npm install initially hit read-only cache then succeeded with /tmp/kilo/npm-cache. Build completed but exceeded 120s wrapper timeout after output; lint passed. No socket payload/backend changes.\n2026-11-28 23:47 - Tests now cover catalog parity, invalid locale fallback, and reactive representative translation binding. Dependency lock normalized back to lockfile v1 after npm v10 rewrite; only vue-i18n plus its lock entries remain. Build output completed before wrapper timeout (reported caveat).\n2026-11-28 23:49 - Frontend Step 1 review: npm test 18 passing; npm run lint passes with pre-existing shelljs circular warnings; bounded npm run build emits Build complete but exits 124 after 30s because unchanged build/build.js never calls process.exit and leaves webpack/Node handles open. Findings: P1 src/components/objects/WelcomeText.vue:30-31 translates only in mounted, so changing App locale while welcome screen is visible leaves vue-typer text in old language; no component rendering test covers this. P1 src/i18n.js:12-31 localStorage access is uncaught; SecurityError/QuotaExceededError in privacy/quota environments can abort module initialization or locale changes despite stated safe storage behavior; no tests cover throwing storage. i18n.spec only tests catalog key parity and a synthetic computed, not actual App/scene rendering or selector accessibility/reactivity. Catalogs preserve Italian strings and key sets match. Build hang is pre-existing.\n2026-11-28 23:53 - Committed completed disjoint frontend Step 1 i18n as d1ef839 (Add frontend Italian and English i18n). Host.vue was intentionally left unstaged because backend worker had concurrent locale payload changes.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "npm test and npm run build pass; npm run lint introduces no new failures; report baseline and post-change outcomes plus any existing coverage setup limitations. Locale selection visibly changes frontend text to English and Italian.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T22:41:10.72438896Z",
+  "updated_at": "2026-11-28T22:53:10.259483398Z",
+  "closed_at": "2026-11-28T22:48:13.660032722Z"
+}

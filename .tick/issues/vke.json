@@ -1,0 +1,20 @@
+{
+  "id": "vke",
+  "title": "Localize backend game text and wire frontend locale",
+  "gloss": "backend Italian English i18n",
+  "description": "Step 2 after frontend i18n validates. Add Italian/English backend catalogs and word data; create_game accepts optional locale it/en defaulting to it, stores fixed Game locale and exposes it in game/lobby info. Localize generated instructions, modifiers and user-facing errors. Preserve Italian grammar, symbol escapes and exact grid-name/typed-value matching. Wire frontend create/join requests to selected UI locale and honor fixed game language for generated content without forcing all users UI locale. Tests first using existing unittest; regression tests for defaults, invalid locales, English/Italian generation, command completion, game info and socket creation/join errors. Preserve existing edits.",
+  "notes": "2026-11-28 23:49 - Backend baseline attempted with python -m coverage ...; /opt/beancount/venv/bin/python lacks coverage. Proceeding with repository/backend interpreter inspection and direct unittest baseline before tests-first edits.\n2026-11-28 23:54 - decision: How should backend locale be represented and selected? → Optional create_game locale normalized to it/en, immutable Game.locale, localized human text while preserving command identifiers — Matches ds0 contract, preserves Italian defaults and opaque command matching, and avoids a breaking protocol rewrite [class:integration-defaults]\n2026-11-28 23:54 - Backend implementation complete: locale catalog/normalization, immutable game locale in lobby/game info, localized instructions/modifiers/errors, English word pools, frontend Host create payload locale, and regression tests. Verification: backend 21 tests pass with modern isolated dependencies; coverage total 55% branch-configured. Frontend 23 tests pass, lint passes, build emits Build complete but wrapper exceeds 120s as known legacy behavior.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "blocked_by": [
+    "blv"
+  ],
+  "acceptance_criteria": "Backend: python -m coverage run -m unittest discover -s tests -p \"test_*.py\" and python -m coverage report pass with measured branch coverage. Frontend: npm test and npm run build pass after integration; no new npm run lint failures. Tests demonstrate English generated content, unchanged Italian defaults, immutable shared game locale and compatible command matching.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T22:42:19.913950843Z",
+  "updated_at": "2026-11-28T22:55:38.830182958Z",
+  "closed_at": "2026-11-28T22:55:38.830182958Z",
+  "closed_reason": "Implemented Italian/English backend and socket locale contract; 21 backend tests and 23 frontend tests pass, lint passes, coverage measured at 55%, build emits completion with known wrapper hang."
+}

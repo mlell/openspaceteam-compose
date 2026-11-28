@@ -1,0 +1,17 @@
+{
+  "id": "46t",
+  "title": "Localize socket errors for requesting clients and test locale payloads",
+  "gloss": "repair locale socket integration",
+  "description": "Review dt2 found Join locale metadata unused: unknown-game hardcodes Italian and broadcasts, full-game errors use game rather than request UI locale, pre-game argument validation defaults Italian. Add failing tests then fix normalized requesting UI locale on create/join/validation errors while preserving immutable game locale and sid-scoped responses. Add frontend rendered Host/Join socket payload tests. Determine whether private JoinPrivate behavior predates feature; if pre-existing nonfunctional flow, file out-of-scope issue instead of implementing private-game feature.",
+  "notes": "2026-11-29 00:07 - Completed socket integration repair. Exact modern commands from backend directory: PYTHONPATH=/tmp/kilo/openspaceteam-backend-modern:/home/moritz/Coding/OpenSpaceTeam/openspaceteam-compose/backend python -m unittest discover -s tests -p \"test_*.py\" (27 pass); PYTHONPATH=/tmp/kilo/openspaceteam-backend-modern:/home/moritz/Coding/OpenSpaceTeam/openspaceteam-compose/backend python -m coverage run -m unittest discover -s tests -p \"test_*.py\" \u0026\u0026 PYTHONPATH=/tmp/kilo/openspaceteam-backend-modern:/home/moritz/Coding/OpenSpaceTeam/openspaceteam-compose/backend python -m coverage report (68% total, branch config). Python3.6 validation: docker run --rm --network none -v \"$PWD:/app\" -w /app openspaceteam-compose-backend python3 -m unittest discover -s tests -p \"test_*.py\" (27 pass). Frontend: npm test (25 pass), npm run lint (pass; existing shelljs circular warnings). Compose backend Dockerfile COPYs source into image and compose has no source volume; running service needs `docker compose build backend \u0026\u0026 docker compose up -d backend` (not run; existing services left untouched). Private join issue 75r filed from baseline comparison.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "English and Italian UI request errors are localized for missing/full/invalid cases and sent only to requester, including differing game/UI locales. Invalid or absent locale safely defaults Italian. Frontend Host/Join emitted payloads are tested. Python3.6 Docker unittest suite, modern coverage, frontend npm test and lint pass; private-path baseline finding recorded.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T23:05:22.913960962Z",
+  "updated_at": "2026-11-28T23:07:38.746520476Z",
+  "closed_at": "2026-11-28T23:07:38.746520476Z",
+  "closed_reason": "Repaired request-scoped locale socket errors and active frontend locale payloads; decorated handler tests, 27 backend tests modern/Python3.6, 68% branch coverage, 25 frontend tests, and lint pass. Pre-existing private join placeholder tracked separately as 75r."
+}

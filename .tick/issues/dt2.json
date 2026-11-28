@@ -1,0 +1,20 @@
+{
+  "id": "dt2",
+  "title": "Review complete Italian and English localization integration",
+  "gloss": "review localization integration",
+  "description": "Independent Luna review of frontend and backend diffs, locale lifecycle, all socket paths, generated command matching and translations. Validate tests/coverage and distinguish legacy build-process hang from regressions. Resolve material findings before completion. No unrelated refactors.",
+  "notes": "2026-11-29 00:04 - Independent review after xiu repair: BLOCKED. P1 locale errors do not honor requester UI locale: frontend Join.vue sends locale but backend join_game ignores it; unknown-game server/__init__.py:76-80 hardcodes Italian and omits room=sid; full-game game.py:129-132 uses game locale rather than joiner locale; pre-game invalid/missing errors utils/server.py:_error_payload default Italian because Client stores no requested locale. P1/P2 private JoinPrivate.vue:42-51 only runs animation and never emits join_game or locale. Mandated Python3.6 Docker suite passes 24/24; worker modern branch coverage 66%; frontend prior 23 tests/lint pass, but Host/Join payloads lack tests. No code changed. Do not close until socket locale/error and private path are repaired and re-reviewed.\n2026-11-29 00:08 - Re-review of 46t: 27 Python3.6 Docker tests, 25 frontend tests, lint pass; unknown/full/validation locale fixes and sid scoping verified; private JoinPrivate unchanged from d1ef839^ baseline and tracked 75r out-of-scope. Remaining blocker: game.py:128 uses normalize_locale(request_locale or self.locale), so absent request locale on an English full game falls back to English instead of required Italian missing-locale behavior. Need explicit regression/fix and rerun before close.\n2026-11-29 00:09 - Resolved remaining finding: added test_full_english_game_defaults_omitted_request_locale_to_italian and changed game.py full-error locale selection from normalize_locale(request_locale or self.locale) to normalize_locale(request_locale). Missing locale now defaults Italian even for English games; explicit request locale still localizes; Game.locale remains immutable. Final validation: modern backend 28/28, Python3.6 Docker 28/28, coverage 68%, frontend 25 tests and lint pass.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "blocked_by": [
+    "vke"
+  ],
+  "acceptance_criteria": "Record prioritized file/line findings and final resolution. Backend unittest coverage command and report succeed; frontend npm test and npm run lint pass; production build artifacts complete with any exit-process caveat explicitly verified. English and Italian UI/game content are covered by tests.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T22:49:04.336253573Z",
+  "updated_at": "2026-11-28T23:09:42.384096582Z",
+  "closed_at": "2026-11-28T23:09:42.384096582Z",
+  "closed_reason": "Resolved omitted request-locale default bug with regression test and completed full backend/frontend validation."
+}
