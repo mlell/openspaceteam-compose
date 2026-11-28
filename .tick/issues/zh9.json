@@ -1,0 +1,22 @@
+{
+  "id": "zh9",
+  "title": "Close out characterization test stabilization",
+  "gloss": "close characterization epic",
+  "description": "Verify epic acceptance outside-in, summarize the ten characterized areas and exact commands, capture any environment limitations or legacy defects exposed by the tests, and close the implementation ticks and epic with concrete reasons.",
+  "notes": "2026-11-28 22:49 - Closeout verification from the recorded clean Luna review (2j8); no rerun was needed because the review records successful independent runs in both required runtimes.\n\nAcceptance verification:\n[A1] PASS: exactly ten documented areas, five backend and five frontend. Backend: (1) instruction lifecycle, command execution, and health progression; (2) level transitions, mutable difficulty, and modifier selection; (3) game membership, host transfer, lobby visibility, and disposal; (4) coordinated asteroid/black-hole completion; (5) procedural grid and command representation. Frontend: (6) Game lifecycle and failure-state machine; (7) GameField control translation, progress, and hazard gestures; (8) Socket.IO-to-application bridge and session mutations; (9) Lobby membership/readiness/settings/start gate; (10) audio singleton and fade semantics.\n[A2] PASS: backend area counts in that order are 3, 3, 3, 2, 3 (14 total); frontend counts are 3, 3, 3, 3, 3 (15 total). No area exceeds three tests and no exception is needed; 29 tests total.\n[A3] PASS: from frontend/, package-defined noninteractive `npm test` passed 15 tests on project Node 8.9.0/npm 5.5.1 and host Node 26.13.1/npm 12.2.3. The Node 8 run used source/config copied into the container and a fresh npm install, without host node_modules.\n[A4] PASS: from backend/, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passed 14/14 in the Python 3.6 Docker characterization image.\n[A5] PASS: final review found no intentional production behavior changes; the delivered changes are characterization harness/tests and minimal test-command compatibility/configuration.\n\nLegacy behavior pinned rather than corrected includes shared in-place mutation of Game difficulty and vanilla_difficulty, eligibility of the previous modifier class, recursive idle-game disposal failing before client unbinding/lobby removal, black-hole completion leaving the asteroid instruction pending, omission of live slider/switch state from command representations, inverse-state switch instructions, and frontend zero-valued command payload handling. These assertions characterize current behavior; they are not claims that each behavior is desirable.\n\nResidual risks: recording fakes do not prove real Socket.IO/browser integration; timing races are not characterized; special-command tests isolate coordination from downstream completion effects. Frontend compilation still emits two missing-key warnings tracked by open unparented 5nj (key repeated controls); legacy npm installation emits dependency security advisory warnings. Backend behavior follow-ups lib (fix idle game disposal), 11r (fix modifier exclusion), m60 (remove backend debug prints), and zt4 (fix command validation) remain open and are not part of this closeout. All remain outside this epic; no follow-up was closed or changed.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "blocked_by": [
+    "2j8"
+  ],
+  "parent": "8og",
+  "role": "closeout",
+  "acceptance_criteria": "Each epic acceptance item is verified and recorded.\nAll relevant ticks have concrete close reasons and remaining risks are documented.\nThe final report names the ten areas and validation commands.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:36:22.03563708Z",
+  "updated_at": "2026-11-28T21:49:26.131195655Z",
+  "closed_at": "2026-11-28T21:49:26.131195655Z",
+  "closed_reason": "Completed: verified A1-A5 against the clean Luna review, recorded the ten areas, exact runtime commands and test counts, legacy behavior and residual risks; preserved all out-of-scope follow-ups as open."
+}

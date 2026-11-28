@@ -1,0 +1,17 @@
+{
+  "id": "co3",
+  "title": "Make frontend test command Node 8 compatible",
+  "gloss": "Node 8 test compatibility",
+  "description": "Files: frontend/package.json and frontend/package-lock.json only if dependency metadata changes; minimal test launcher/config files only if required. Remove the unconditional modern-Node-only `NODE_OPTIONS=--openssl-legacy-provider` behavior while retaining successful execution on Node 26. Ensure the package-defined `npm test` command works in the project Node 8.9.0 builder runtime and current host runtime. Do not alter production application behavior or add tests beyond the existing 15.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "parent": "8og",
+  "acceptance_criteria": "From `frontend/`, `npm test` reports 15 passing on Node 8.9.0.\nFrom `frontend/`, `npm test` reports 15 passing on the current host Node runtime.\nNo production module behavior or characterization assertions change.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:45:04.424414463Z",
+  "updated_at": "2026-11-28T21:46:12.71665064Z",
+  "closed_at": "2026-11-28T21:46:12.71665064Z",
+  "closed_reason": "Completed: npm test conditionally enables --openssl-legacy-provider on Node 17+; all 15 tests pass on host Node 26.13.1/npm 12.2.3 and Docker Node 8.9.0/npm 5.5.1; no test assertions/counts or production modules changed."
+}

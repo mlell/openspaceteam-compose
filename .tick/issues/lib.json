@@ -1,0 +1,14 @@
+{
+  "id": "lib",
+  "title": "Fix recursive disposal for occupied idle games",
+  "gloss": "fix idle game disposal",
+  "description": "Files: backend/server/game.py and backend/tests/test_game_membership.py. Game.dispose() sets disposing, then Client.leave_game() calls Game.remove_client(); the now-empty non-playing branch calls dispose() again and raises \"The match is already disposing\" before clearing the client binding or removing the game from LobbyManager. Preserve notifications and make disposal idempotent or avoid the recursive path.",
+  "status": "open",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "From backend/, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passes in the Python 3.6 container; disposing an occupied idle game completes, unbinds all clients, and removes the game exactly once.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:38:20.540226626Z",
+  "updated_at": "2026-11-28T21:38:20.540226626Z"
+}

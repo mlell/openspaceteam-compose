@@ -1,0 +1,17 @@
+{
+  "id": "acb",
+  "title": "Add backend characterization harness and cover five central behaviors",
+  "gloss": "backend characterization",
+  "description": "Files: backend/tests/** and only minimal backend test configuration if required. Use Python 3.6-compatible standard-library unittest and recording fakes. Characterize exactly these five areas with no more than three tests per area: (1) instruction lifecycle, command execution, and health progression; (2) level transitions, mutable difficulty, and modifier selection; (3) game membership, host transfer, lobby visibility, and disposal; (4) coordinated asteroid/black-hole completion; (5) procedural grid and command representation. Preserve observed quirks rather than correcting production behavior. Reset singleton and asyncio state between tests. Record any exceptional need to exceed three tests before doing so.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "parent": "8og",
+  "acceptance_criteria": "From `backend/`, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passes in the repository Python 3.6 container.\nExactly five named central behavior areas are documented and covered, each by at most three tests unless an exception is documented.\nNo production module behavior is intentionally changed.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:36:12.375957703Z",
+  "updated_at": "2026-11-28T21:38:48.123294709Z",
+  "closed_at": "2026-11-28T21:38:48.123294709Z",
+  "closed_reason": "Completed: added a Python 3.6 unittest harness and 14 deterministic characterization tests across the five specified backend areas; all pass in the backend Docker image, with production quirks preserved and follow-up defects tracked separately."
+}

@@ -1,0 +1,17 @@
+{
+  "id": "64q",
+  "title": "Add frontend characterization harness and cover five central behaviors",
+  "gloss": "frontend characterization",
+  "description": "Files: frontend/package.json, frontend/package-lock.json, frontend/test/** and only minimal test configuration required. Add a legacy-compatible Mocha/webpack/Vue 2 harness. Characterize exactly these five areas with no more than three tests per area: (1) Game lifecycle and failure-state machine; (2) GameField control translation, progress, and hazard gestures; (3) Socket.IO-to-application bridge and session mutations; (4) Lobby membership/readiness/settings/start gate; (5) audio singleton and fade semantics. Preserve observed quirks rather than correcting production behavior. Stub browser, socket, child-component, and timer boundaries. Record any exceptional need to exceed three tests before doing so.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "parent": "8og",
+  "acceptance_criteria": "From `frontend/`, the package-defined noninteractive `npm test` command passes.\nExactly five named central behavior areas are documented and covered, each by at most three tests unless an exception is documented.\nNo production module behavior is intentionally changed.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:36:15.587323285Z",
+  "updated_at": "2026-11-28T21:40:54.654134279Z",
+  "closed_at": "2026-11-28T21:40:54.654134279Z",
+  "closed_reason": "Completed: added legacy Mocha/webpack/Vue 2 harness and 15 deterministic characterization tests across the five required areas; npm test passes"
+}

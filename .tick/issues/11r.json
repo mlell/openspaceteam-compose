@@ -1,0 +1,14 @@
+{
+  "id": "11r",
+  "title": "Exclude the previous game modifier correctly",
+  "gloss": "fix modifier exclusion",
+  "description": "Files: backend/server/game.py and backend/tests/test_level_progression.py. Game.next_level() stores a modifier instance in previous_game_modifier but filters a list of modifier classes against that instance, leaving the previous modifier class eligible for immediate reselection. Compare compatible values while preserving the intended modifier lifecycle.",
+  "status": "open",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "From backend/, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passes in the Python 3.6 container; deterministic selection candidates do not include the immediately previous modifier class.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:38:20.610739279Z",
+  "updated_at": "2026-11-28T21:38:20.610739279Z"
+}

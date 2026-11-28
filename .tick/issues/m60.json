@@ -1,0 +1,14 @@
+{
+  "id": "m60",
+  "title": "Remove direct stdout debugging from backend game paths",
+  "gloss": "remove backend debug prints",
+  "description": "Files: backend/server/game.py, backend/server/game_modifiers.py, and backend/utils/grid.py. Procedural generation, instruction selection, and field modifiers print internal state directly to stdout. Replace useful diagnostics with appropriately leveled logging and remove incidental output without changing behavior.",
+  "status": "open",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "From backend/, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passes in the Python 3.6 container; exercised grid generation and modifier processing produce no direct stdout output.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:38:27.280915753Z",
+  "updated_at": "2026-11-28T21:38:27.280915753Z"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2j8",
+  "title": "Review complete characterization suite",
+  "gloss": "characterization review",
+  "description": "Review both submodule diffs against epic scope. Confirm the selected ten areas are central, assertions pin current behavior rather than desired fixes, each area has at most three tests absent a documented exception, isolation is deterministic, and commands work in supported runtimes. Route substantive findings into repair work before approving.",
+  "notes": "2026-11-28 22:40 - Backend review complete: no findings. Independently reproduced 14/14 passing in Python 3.6 Docker image. Exactly five areas with counts 3,3,3,2,3. Residual risks: recording fakes do not cover real Socket.IO integration, timing races are not characterized, and special-command tests isolate coordination from downstream completion effects.\n2026-11-28 22:47 - Final review rerun: no blocking findings. Frontend npm test passed 15 tests on host Node 26.13.1/npm 12.2.3 and Node 8.9.0/npm 5.5.1; the Node 8 container copied source/config only and completed a fresh npm install before testing, without host node_modules. Backend A4 now names python -B -m unittest discover -s tests -p \"test_*.py\" -v, which passed 14/14 in the Python 3.6 characterization image. Exactly ten areas: backend counts 3,3,3,2,3 and frontend counts 3,3,3,3,3 (29 tests total). No intentional production behavior changes found. Residual risks: browser/real Socket.IO integration and timing races are not covered; GameField compile emits two missing-key warnings tracked by open 5nj; legacy npm install emits dependency security advisory warnings.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "blocked_by": [
+    "acb",
+    "64q",
+    "co3"
+  ],
+  "parent": "8og",
+  "role": "review",
+  "acceptance_criteria": "Backend and frontend diffs are reviewed against all epic acceptance items.\nBoth package-defined test commands pass in their supported environments.\nAny blocking findings are resolved or recorded as explicit follow-up ticks.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:36:19.099304977Z",
+  "updated_at": "2026-11-28T21:47:53.837912799Z",
+  "closed_at": "2026-11-28T21:47:53.837912799Z",
+  "closed_reason": "Completed: verified all ten characterization areas and runtime test commands; frontend passed on Node 26 and clean Node 8.9 install, backend passed 14 tests on Python 3.6"
+}

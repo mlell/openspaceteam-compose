@@ -1,0 +1,14 @@
+{
+  "id": "zt4",
+  "title": "Correct command value validation predicates",
+  "gloss": "fix command validation",
+  "description": "Files: backend/server/game.py and focused backend tests. Game.do_command() combines type and range/membership checks with `and`: out-of-range integers and unknown string actions can pass, while wrong types may reach comparisons or `.lower()` and raise incidental exceptions. Validate type and allowed value together for sliders, actions, and switches without changing valid command behavior.",
+  "status": "open",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "From backend/, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passes in the Python 3.6 container; out-of-range sliders, non-integer slider values, and invalid/non-string actions consistently raise the documented ValueError.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-28T21:38:27.365063935Z",
+  "updated_at": "2026-11-28T21:38:27.365063935Z"
+}
