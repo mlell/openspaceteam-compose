@@ -9,6 +9,7 @@ This is OpenSpaceTeam, a reimplementation of the SpaceTeam collaborative game
 * If you use worktrees, do not make a big worktree in the main repo. Each of the two subrepos manages their own worktrees, they do not need to interact too much
 * Use tk to communicate with your sub-agents
 * Review the result critically, whether the sub-agents took a sensible approach
+* Make git commits reguarly, grouping topically related things. Instruct sub-agents about the scope of the commits they should make.
 
 # If you are a sub-agent
 
