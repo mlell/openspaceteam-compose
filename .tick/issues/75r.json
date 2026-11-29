@@ -3,7 +3,7 @@
   "title": "Implement private game join flow",
   "description": "JoinPrivate.vue is a pre-existing placeholder: baseline HEAD d1ef839 already only animates a lock/unlock sequence and does not emit join_game. This is outside locale socket integration; implement private-game protocol and UI separately.",
   "status": "open",
-  "priority": 2,
+  "priority": 3,
   "type": "bug",
   "owner": "dev@mlell.de",
   "labels": [
@@ -14,5 +14,5 @@
   "acceptance_criteria": "Private invite-code flow emits the agreed backend request and handles success/errors without changing locale integration scope.",
   "created_by": "dev@mlell.de",
   "created_at": "2026-11-28T23:05:55.628956931Z",
-  "updated_at": "2026-11-28T23:05:55.628956931Z"
+  "updated_at": "2026-11-29T09:17:27.979973073Z"
 }

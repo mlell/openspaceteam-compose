@@ -4,11 +4,11 @@
   "gloss": "key repeated controls",
   "description": "Files: frontend/src/components/objects/GameField.vue. Vue 2 compilation warns that action and buttons-slider push-button lists rendered with v-for lack explicit keys. Add stable keys without changing control behavior.",
   "status": "open",
-  "priority": 2,
+  "priority": 3,
   "type": "task",
   "owner": "dev@mlell.de",
   "acceptance_criteria": "From frontend/, npm test compiles without the two v-for key warnings and all characterization tests pass.",
   "created_by": "dev@mlell.de",
   "created_at": "2026-11-28T21:39:56.707692344Z",
-  "updated_at": "2026-11-28T21:48:13.230332855Z"
+  "updated_at": "2026-11-29T09:17:27.967341362Z"
 }

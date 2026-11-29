@@ -10,5 +10,5 @@
   "acceptance_criteria": "From backend/, `python -B -m unittest discover -s tests -p \"test_*.py\" -v` passes in the Python 3.6 container; deterministic selection candidates do not include the immediately previous modifier class.",
   "created_by": "dev@mlell.de",
   "created_at": "2026-11-28T21:38:20.610739279Z",
-  "updated_at": "2026-11-28T21:38:20.610739279Z"
+  "updated_at": "2026-11-29T09:17:27.938095155Z"
 }
