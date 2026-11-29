@@ -1,0 +1,17 @@
+{
+  "id": "lz9",
+  "title": "Make German the default locale",
+  "gloss": "German default locale",
+  "description": "Change frontend initial/default/fallback locale and backend default/normalization locale to de consistently, including implicit game/request/client defaults that otherwise still produce Italian. Preserve explicit supported locale selections and existing persisted user choices. Update affected regression tests and verify English/Italian explicit choices remain functional. Read all applicable AGENTS.md; use minimal existing locale architecture, no unrelated refactors or reviews. User requests Luna. Do not commit/push or restart live services. Record exact commands/results in tk notes.",
+  "notes": "2026-11-29 10:44 - Approach: inspect existing frontend locale initialization/persistence and backend locale normalization/default paths, then make only missing/default fallback values German. Preserve explicit en/it/de, stored preferences, and separation of immutable game locale from requester error locale; add focused regression coverage and run the requested frontend and Docker backend suites. Working trees were clean in frontend/backend; parent has pre-existing .tick/activity/activity.jsonl modification and untracked .tick/issues/lz9.json, which will be preserved.\n2026-11-29 10:46 - Results: frontend `npm test` passed (31 tests); `npm run lint` passed; `npm run build` completed. Backend `docker run --rm --network none --pull=never -v \"$PWD:/app:ro\" -w /app -e PYTHONDONTWRITEBYTECODE=1 openspaceteam-compose-backend python3 -m unittest discover -s tests -p \"test_*.py\"` passed (35 tests). Frontend emitted existing Vue v-for key warnings in GameField.vue, Node circular-dependency warnings from legacy tooling, and webpack bundle-size warnings; no command failed. Changes remain uncommitted; no services were rebuilt or restarted.",
+  "status": "closed",
+  "priority": 2,
+  "type": "task",
+  "owner": "dev@mlell.de",
+  "acceptance_criteria": "From frontend npm test, npm run lint and npm run build pass; backend existing Python3.6 Docker full unittest suite passes. New users and missing/invalid locale requests use German, persisted/explicit English and Italian remain respected, and requester/game locale separation is preserved.",
+  "created_by": "dev@mlell.de",
+  "created_at": "2026-11-29T09:44:02.940715494Z",
+  "updated_at": "2026-11-29T09:46:38.334767936Z",
+  "closed_at": "2026-11-29T09:46:38.334767936Z",
+  "closed_reason": "Completed: German is the frontend and backend default/fallback, explicit stored choices and requester/game locale separation are preserved, and requested suites pass."
+}
